@@ -1,0 +1,15 @@
+- name: Install MariaDB
+  hosts: ubuntu
+  become: yes
+
+  tasks:
+    - name: Install MariaDB package
+      package:
+        name: mariadb-server
+        state: present
+
+    - name: Start MariaDB service
+      service:
+        name: mariadb
+        state: started
+        enabled: yes

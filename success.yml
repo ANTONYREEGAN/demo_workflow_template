@@ -1,0 +1,8 @@
+- name: Success Workflow
+  hosts: ubuntu
+  become: yes
+
+  tasks:
+    - name: Print success message
+      debug:
+        msg: "MariaDB installation and validation SUCCESS"

@@ -1,0 +1,13 @@
+- name: Failure Workflow
+  hosts: ubuntu
+  become: yes
+
+  tasks:
+    - name: Print failure message
+      debug:
+        msg: "MariaDB installation or validation FAILED"
+
+    - name: Get MariaDB status
+      command: systemctl status mariadb
+      ignore_errors: yes
+``

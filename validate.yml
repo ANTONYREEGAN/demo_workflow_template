@@ -1,0 +1,14 @@
+- name: Validate MariaDB
+  hosts: ubuntu
+  become: yes
+
+  tasks:
+    - name: Check MariaDB service status
+      command: systemctl is-active mariadb
+      register: db_status
+      ignore_errors: yes
+
+    - name: Fail if MariaDB not running
+      fail:
+        msg: "MariaDB is not running"
+      when: db_status.stdout != "active"
